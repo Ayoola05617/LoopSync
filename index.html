@@ -1,0 +1,63 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#f59e0b">
+  <title>LoopSync</title>
+  <!-- Remix Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div>
+                <h1>LoopSync Tracker</h1>
+                <div class="sub">Small habits, big wins. Track daily and watch streaks grow</div>
+            </div>
+
+            <div class="controls">
+                <button id="toggle-theme" class="btn btn-sm"><i id="themeIcon" class="ri-moon-line"></i></button>
+                <button id="notify-request" class="btn ghost">Enable Notifications</button>
+            </div>
+        </header>
+
+        <section class="card">
+            <form id="addForm" class="add-habit" onsubmit=" return false;">
+                <input id="habitName" type="text" placeholder="Add a new habit (e.g.. Drink water)" required >
+                <button id="addBtn" class="btn">Add Habit</button>
+            </form>
+            <div class="hint">
+                Each habit is a daily mirco-action. Tap the ring or "Done" to mark today's completion.
+            </div>
+        </section>
+
+        <section id="habitsWrap" class="card">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+                <strong>Habits</strong>
+                <small id="summary" class="sub"></small>
+            </div>
+            <div id="habitList" class="habit-list" style="margin-top: 12px;">
+
+            </div>
+
+            <div id="empty" class="hint" style="display: none;">
+                No habits yet! add one above to get started
+            </div>
+        </section>
+
+        <footer class="sub card" style="margin-top: 16px;">
+            <div>
+                <strong>
+                    How streaks work:</strong> If you mark a habit done day-after-day your streak increaments. If you skip a day(i.e.. last completion is
+                    older than yesterday), the streak will reset to 0 the next time you open the app
+                
+            </div>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+
