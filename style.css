@@ -149,14 +149,15 @@ input[type="text"] {
     min-width: 0;
 }
 .habit-title{
-    font-weight: 700;
+    font-weight: 900;
+    font-size: 0.7rem;
     margin-bottom: 6px;
     overflow: hidden;
     text-transform: ellipsis;
     white-space: nowrap;
 }
 .meta{
-    font-size: 0.82rem;
+    font-size: 0.62rem;
     color: var(--muted);
     display: flex;
     gap: 8px;
@@ -170,7 +171,7 @@ input[type="text"] {
 }
 .toggle-done{
     border: 0;
-    padding: 8px 10px;
+    padding: 2px 7px;
     border-radius: 10px;
     cursor: pointer;
     background: transparent;

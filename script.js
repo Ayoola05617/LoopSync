@@ -1,4 +1,5 @@
-const STORAGE_KEY = 'microhabits_v1';
+document.addEventListener('DOMContentLoaded', () => {
+  const STORAGE_KEY = 'microhabits_v1';
 const SETTINGS_KEY = 'microhabits_settings_v1';
 const el = {
   habitList: document.getElementById('habitList'),
@@ -194,6 +195,58 @@ el.notifyRequest.addEventListener('click', async () => {
     });
   }
 });
+if('Notification' in window && Notification.permission !== 'granted') {
+  Notification.requestPermission().then(permission => {
+    if(permission === 'granted') {
+      console.log('Notification permission granted');
+    }
+  });
+}
+
+// =======================
+// 🔔 STREAK WARNING LOGIC
+// =======================
+function scheduleStreakWarning() {
+  if (!('Notification' in window)) return;
+  const now = new Date();
+  const tomorrow = new Date(now);
+  tomorrow.setDate(now.getDate() + 1);
+  tomorrow.setHours(0, 0, 0, 0); // midnight
+  // target = one hour before the upcoming midnight
+  const oneHourBeforeMidnight = tomorrow.getTime() - 60 * 60 * 1000; // 1 hour before next midnight
+  let timeUntilWarning = oneHourBeforeMidnight - now.getTime();
+  // If the time window already passed (e.g. it's after the warning time), schedule for the next day
+  if (timeUntilWarning <= 0) {
+    timeUntilWarning += 24 * 60 * 60 * 1000; // add 24 hours
+  }
+  // Clear any previous timeout
+  if (window.streakWarningTimeout) clearTimeout(window.streakWarningTimeout);
+  window.streakWarningTimeout = setTimeout(() => {
+    sendStreakWarning();
+  }, timeUntilWarning);
+  console.log(`⏰ Streak warning scheduled in ${(timeUntilWarning / 1000 / 60).toFixed(1)} minutes`);
+}
+function sendStreakWarning() {
+  // Only proceed if permission is granted
+  if (Notification.permission !== 'granted') {
+    // Reschedule and exit
+    scheduleStreakWarning();
+    return;
+  }
+  // Read habits using the same storage key and compare using localDateStr()
+  const habits = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  const today = localDateStr();
+  const notDoneToday = habits.filter(habit => habit.lastCompleted !== today);
+  if (notDoneToday.length > 0) {
+    new Notification('⚠️ Don’t lose your streak!', {
+      body: `You have ${notDoneToday.length} habit${notDoneToday.length > 1 ? 's' : ''} left to complete today.`,
+      icon: 'icons/icon-192.png',
+      badge: 'icons/icon-192.png'
+    });
+  }
+  // Reschedule for next day
+  scheduleStreakWarning();
+}
 // Initialization
 function init() {
   loadState();
@@ -220,3 +273,5 @@ if('serviceWorker' in navigator) {
     );
   });
 }
+scheduleStreakWarning();
+})

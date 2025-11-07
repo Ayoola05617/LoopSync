@@ -5,8 +5,8 @@ const ASSETS = [
   '/style.css',
   '/script.js',
   '/manifest.json',
-  '/icons/icon-192.png',
-  '/icons/icon-512.png'
+  '/icons/icon-101.png',
+  '/icons/icon-270.png'
 ];
 // Install → cache core files
 self.addEventListener('install', event => {
